@@ -1,0 +1,140 @@
+.journal-panel, .trade-dialog {
+  color: var(--text, #e9edf0);
+  background: var(--panel, #13191f);
+  border: 1px solid var(--border, #2a3139);
+  border-radius: 14px;
+}
+.journal-panel { min-width: 0; }
+.journal-panel [hidden], .trade-dialog [hidden] { display: none; }
+.journal-panel button, .trade-dialog button, .trade-dialog input, .trade-dialog select,
+.trade-dialog textarea, .journal-search input { font: inherit; }
+.journal-panel button, .trade-dialog button { cursor: pointer; }
+.journal-heading, .journal-toolbar, .trade-header, .trade-footer, .trade-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.journal-heading { padding: 1.2rem 1.4rem; }
+.journal-heading h2, .trade-header h2 {
+  color: var(--text);
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 630;
+  letter-spacing: -.035em;
+}
+.journal-link, .journal-filters button, .journal-symbol, .journal-icon-button {
+  border: 0;
+  background: transparent;
+}
+.journal-link { color: var(--muted); font-size: .875rem !important; padding: .4rem 0 .4rem .5rem; }
+.journal-link:hover, .journal-symbol:hover { color: var(--green); }
+.journal-scroll { max-width: 100%; overflow-x: auto; border-radius: 0 0 14px 14px; }
+.journal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.journal-table th, .journal-table td { text-align: left; padding: .65rem .75rem; }
+.journal-table th:first-child, .journal-table td:first-child { padding-left: 1.4rem; }
+.journal-table th:last-child, .journal-table td:last-child { padding-right: 1.1rem; }
+.journal-table th {
+  border-block: 1px solid var(--border);
+  color: var(--muted);
+  background: color-mix(in srgb, var(--text) 2%, var(--panel));
+  font-size: .75rem;
+  font-weight: 520;
+}
+.journal-table td { height: 3.25rem; box-sizing: border-box; }
+.journal-table tbody tr + tr { border-top: 1px solid var(--border); }
+.journal-table tbody tr:hover { background: color-mix(in srgb, var(--text) 2%, var(--panel)); }
+.journal-table .journal-number, .journal-actions { text-align: right; }
+.journal-table .journal-date, .journal-table .journal-quantity, .journal-table .journal-price { color: var(--muted); }
+.journal-symbol { color: var(--text); font-weight: 650 !important; padding: .35rem 0; }
+.journal-side { color: var(--green); }
+.journal-side.short { color: var(--red); }
+.journal-result { font-weight: 570; }
+.journal-result.gain { color: var(--green); }
+.journal-result.loss { color: var(--red); }
+.journal-status {
+  background: color-mix(in srgb, var(--muted) 10%, var(--panel));
+  border: 1px solid color-mix(in srgb, var(--muted) 16%, var(--panel));
+  border-radius: 5px;
+  padding: .15rem .44rem;
+  color: var(--muted);
+  font-size: .75rem;
+}
+.journal-status.open { color: #aed0f6; border-color: #3a4b60; background: #202e3b; }
+.journal-icon-button { display: inline-grid; place-items: center; width: 2rem; height: 2rem; color: var(--muted); border-radius: 6px; }
+.journal-icon-button:hover { color: var(--text); background: color-mix(in srgb, var(--muted) 14%, var(--panel)); }
+.journal-icon-button svg, .journal-search svg { width: 1rem; height: 1rem; }
+.journal-toolbar { padding: 0 1.4rem 1rem; flex-wrap: wrap; }
+.journal-filters, .journal-search {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--border); border-radius: 7px;
+  background: var(--bg);
+}
+.journal-filters { padding: 3px; }
+.journal-filters button { padding: .45rem .7rem; color: var(--muted); border-radius: 4px; font-size: .875rem; }
+.journal-filters button[aria-pressed="true"] { color: var(--text); background: color-mix(in srgb, var(--muted) 16%, var(--panel)); }
+.journal-search { gap: .45rem; padding: .55rem .7rem; color: var(--muted); }
+.journal-search input { width: 10rem; max-width: 100%; background: transparent; border: 0; color: var(--text); font-size: .875rem; }
+.journal-empty { text-align: center; border-top: 1px solid var(--border); padding: 2.5rem 1rem; color: var(--muted); }
+.journal-panel :focus-visible, .trade-dialog :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.journal-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.trade-dialog {
+  color-scheme: dark;
+  width: min(31rem, calc(100vw - 1.5rem)); max-width: none;
+  max-height: calc(100dvh - 2rem); overflow: auto;
+  box-sizing: border-box; margin: auto; padding: 0;
+  box-shadow: 0 1.5rem 6rem #0007;
+}
+.trade-dialog::backdrop { background: rgb(5 9 13 / .76); }
+.trade-header, .trade-footer, .trade-confirm { padding: 1rem 1.35rem; }
+.trade-header { border-bottom: 1px solid var(--border); }
+.trade-header h2 { font-size: 1.3rem; }
+.trade-fields { padding: 1.2rem 1.35rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1rem; }
+.trade-field { min-width: 0; display: grid; gap: .35rem; font-size: .875rem; color: var(--muted); }
+.trade-field.wide { grid-column: 1 / -1; }
+.trade-field input, .trade-field select, .trade-field textarea {
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: 2.5rem;
+  padding: .5rem .65rem; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font-size: 1rem;
+}
+.trade-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23aab5c0' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right .75rem center; padding-right: 1.8rem;
+}
+.trade-field textarea { resize: vertical; }
+.trade-field input[name="symbol"] { text-transform: uppercase; }
+.trade-field input[name="symbol"]::placeholder { text-transform: none; }
+.trade-footer, .trade-confirm { justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--border); }
+.trade-footer button, .trade-confirm button {
+  min-height: 2.45rem; padding: .45rem .8rem; border: 1px solid transparent;
+  border-radius: 7px; font-size: .875rem; font-weight: 600;
+}
+.trade-primary { color: #0a241b; background: var(--green); }
+.trade-secondary { color: var(--text); background: var(--panel); border-color: var(--border) !important; }
+.trade-delete { color: var(--red); margin-right: auto; background: transparent; }
+.trade-danger { color: #321016; background: var(--red); }
+.trade-dialog button:hover { filter: brightness(1.1); }
+.trade-confirm p { width: 100%; margin: 0; color: var(--text); }
+.trade-error { margin: 0; padding: 0 1.35rem 1rem; color: var(--red); font-size: .875rem; }
+.trade-error:empty { display: none; }
+@media (max-width: 800px) {
+  .journal-table .journal-quantity { display: none; }
+}
+@media (max-width: 620px) {
+  .journal-table .journal-date, .journal-table .journal-price, .journal-table .journal-actions { display: none; }
+  .journal-heading, .journal-toolbar { padding-inline: 1rem; }
+  .journal-table th, .journal-table td { padding-inline: .4rem; }
+  .journal-table th:first-child, .journal-table td:first-child { padding-left: 1rem; }
+}
+@media (max-width: 400px) {
+  .journal-search { width: 100%; }
+  .journal-search input { flex: 1; }
+}

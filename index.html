@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101413">
+  <meta name="description" content="A private trading journal for positions and performance.">
+  <title>Overview · Tradeframe</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/chart.css">
+  <link rel="stylesheet" href="./src/journal.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app-frame">
+    <aside class="rail" aria-label="Sidebar">
+      <a class="brand" href="#overview" aria-label="Tradeframe overview"><img src="./favicon.svg" alt="" width="31" height="31"><span>Tradeframe</span></a>
+      <button class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="rail-content" aria-label="Toggle navigation"></button>
+      <div id="rail-content" class="rail-content">
+        <div class="nav-label">Workspace</div>
+        <nav id="navigation" aria-label="Workspace navigation"></nav>
+        <div class="rail-footer">
+          <div class="device-mark" id="device-mark"></div>
+          <div><strong>Local storage</strong><small>On this device</small></div>
+        </div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="crumb"><span id="crumb-icon"></span><span>Workspace</span><span class="divider">/</span><strong id="crumb">Overview</strong></div>
+        <label class="mode-control"><span class="mode-dot"></span><select aria-label="Active workspace" id="mode"><option value="demo">Demo workspace</option><option value="personal">Personal workspace</option></select><span id="chevron"></span></label>
+      </header>
+      <main tabindex="-1" id="main">
+        <div class="page-heading"><div><h1 id="heading">Trading overview</h1><p id="subtitle"></p></div><button class="primary-action" id="new-trade" type="button">Log trade</button></div>
+        <div class="error-message" id="error-message" role="alert" hidden></div>
+        <div id="content"></div>
+      </main>
+    </div>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
